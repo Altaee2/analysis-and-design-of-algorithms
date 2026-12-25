@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>Algorithm Arena | بنك أسئلة الخوارزميات</title>
+<style>
+:root{--bg:#0b1020;--panel:#121b33;--panel2:#182440;--line:#2a385b;--text:#edf3ff;--muted:#9eaccb;--cyan:#62e6df;--purple:#a78bfa;--green:#48d597;--red:#ff7185;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2850 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#091329;font-size:25px;font-weight:bold;box-shadow:0 8px 30px #62e6df30}
+h1{font-size:clamp(20px,3vw,30px);margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(120deg,#18294c,#17203a 65%,#29204a);border:1px solid #33466e;border-radius:24px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"⌘";position:absolute;left:25px;top:-30px;font-size:150px;color:#ffffff08;font-weight:bold}
+.hero h2{font-size:25px;margin:0 0 9px}.hero p{color:#b7c6e5;line-height:1.8;margin:0;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.stat b{font-size:25px;display:block;color:var(--cyan)}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;position:sticky;top:12px}
+.sidebar h3{margin:5px 8px 12px;font-size:15px}.topic{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;background:transparent;color:var(--text);padding:12px;border-radius:12px;margin:4px 0;border:1px solid transparent}
+.topic:hover,.topic.active{background:#202e4e;border-color:#3b527f}.topic small{color:var(--muted);display:block;margin-top:4px}.topic .count{background:#273758;color:var(--cyan);border-radius:20px;padding:5px 8px;font-size:11px}
+.main{min-width:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
+.btn{padding:10px 14px;border-radius:11px;background:#263655;color:var(--text);border:1px solid #3b4d71}.btn.primary{background:linear-gradient(110deg,#48d9d2,#8c9cff);color:#071326;font-weight:bold;border:0}.btn.soft{background:#1b2946}.btn:disabled{opacity:.4;cursor:not-allowed}
+select{background:#182440;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.progressbox{height:8px;background:#202c48;border-radius:99px;overflow:hidden;flex:1;min-width:120px}.progressbar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.25s}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3vw,28px);min-height:430px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:18px;flex-wrap:wrap}
+.badge{padding:6px 10px;border-radius:99px;background:#263655;color:var(--cyan);font-size:11px}
+.repeat{color:var(--gold);border:1px solid #68552a;background:#3b311b;padding:6px 9px;border-radius:9px;font-size:11px}
+.question{font-size:clamp(18px,2.5vw,23px);line-height:1.8;margin:8px 0 20px;white-space:pre-wrap}
+.options{display:grid;gap:10px}.option{background:#182440;color:var(--text);border:1px solid #304365;padding:14px 15px;border-radius:13px;text-align:right;display:flex;gap:12px;align-items:center;line-height:1.6;transition:.15s}
+.option:hover{border-color:var(--cyan);transform:translateY(-1px)}.option.selected{border-color:var(--cyan);background:#163b49}.option.correct{border-color:var(--green);background:#123b34}.option.wrong{border-color:var(--red);background:#472433}
+.key{width:28px;height:28px;border-radius:8px;background:#2a3b5e;display:grid;place-items:center;flex-shrink:0;color:#c9d8f6;font-weight:bold}
+.feedback{margin-top:16px;padding:14px;border-radius:13px;line-height:1.8;display:none}.feedback.show{display:block}.feedback.good{background:#123b34;border:1px solid #267a60}.feedback.bad{background:#472433;border:1px solid #944357}
+.explain{font-size:13px;color:#c6d3eb;margin-top:5px}
+.qfooter{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.result{display:none;text-align:center;padding:25px}.result.show{display:block}.score{font-size:52px;color:var(--cyan);font-weight:bold;margin:10px}
+.empty{text-align:center;color:var(--muted);padding:35px}
+.note{color:var(--muted);font-size:12px;line-height:1.8;margin-top:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{padding:12px}.hero{padding:18px}.topics{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.qfooter .btn{flex:1}}
+
+/* Refined typography and programming-inspired interface */
+body{font-family:Inter,"Segoe UI Variable","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;letter-spacing:.05px}
+button,select{font-family:inherit;font-weight:600}
+h1,h2,h3,.topic strong,.btn{letter-spacing:-.25px}
+.logo{border-radius:16px}
+.feedback{direction:ltr;text-align:left}.explain{direction:ltr;text-align:left;font-size:14px}
+.question{direction:ltr;text-align:left;font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:700;letter-spacing:-.35px;line-height:1.55;font-size:clamp(20px,2.7vw,26px);padding:3px 1px}
+.options{direction:ltr}
+.option{direction:ltr;text-align:left;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:550;min-height:58px}
+.option>span:last-child{flex:1}
+.key{font-family:Inter,"Segoe UI",Arial,sans-serif}
+.qmeta{gap:9px}
+.translation-tools{display:flex;gap:9px;flex-wrap:wrap;margin:-9px 0 19px;direction:rtl}
+.translation-tools .btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;font-size:12px}
+.translation-box{display:none;margin:-7px 0 18px;padding:13px 15px;background:#102c38;border:1px solid #2c6872;border-radius:13px;color:#d9f8f4;direction:rtl;text-align:right;line-height:1.9}
+.translation-box.show{display:block}
+.translation-box p{margin:4px 0 0}
+.translation-box a{color:#8be9e2;text-decoration:underline}
+.option-translation-list{display:none;margin:11px 0 0;padding:12px 15px;background:#102c38;border:1px solid #2c6872;border-radius:13px;direction:rtl;text-align:right;line-height:1.9}
+.option-translation-list.show{display:block}
+.option-translation-list div{padding:5px 0;border-bottom:1px solid #28505c}
+.option-translation-list div:last-child{border:0}
+.topic-main{display:flex;align-items:center;gap:10px;min-width:0}
+.topic-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(145deg,#263d61,#212b4a);border:1px solid #3a5278;color:var(--cyan)}
+.topic-icon .ico{width:20px;height:20px}
+.topic-copy{min-width:0}
+.topic-copy strong{display:block;line-height:1.45}
+.topic-copy small{line-height:1.5}
+.topic .count{flex-shrink:0}
+.ico{width:18px;height:18px;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn .ico{width:16px;height:16px}
+.hero:after{content:"</>";font-family:ui-monospace,Consolas,monospace;left:28px;top:8px;font-size:112px;letter-spacing:-9px;color:#ffffff0b}
+.brand .logo .ico{width:27px;height:27px;stroke-width:2.2}
+.topic:hover .topic-icon,.topic.active .topic-icon{background:linear-gradient(145deg,#1d5963,#332b62);border-color:#5a9da6;color:#a8fff4}
+@media(max-width:850px){.topic-icon{width:34px;height:34px}}
+@media(max-width:480px){.question{font-size:20px}.option{font-size:14px;min-height:54px}.translation-tools .btn{flex:1;justify-content:center}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+ <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+ <symbol id="icon-braces" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-2"/></symbol>
+ <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/><path d="M17 6h3v3"/></symbol>
+ <symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+ <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/><path d="M11 10h3"/></symbol>
+ <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5M10.5 8.5v5"/></symbol>
+ <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+ <symbol id="icon-brain" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 0-7 3 4 4 0 0 0-1 7 4 4 0 0 0 4 6h4zM12 4a4 4 0 0 1 7 3 4 4 0 0 1 1 7 4 4 0 0 1-4 6h-4"/><path d="M8 8c2 0 2 2 2 3m-5 3c2-1 4 0 4 2m7-8c-2 0-2 2-2 3m5 3c-2-1-4 0-4 2"/></symbol>
+ <symbol id="icon-translate" viewBox="0 0 24 24"><path d="M4 5h11M9.5 3v2m3.5 0c-.5 4-3.5 7-7 9M6 9c1.5 2.5 4 4.5 7 5M14 20l4-9 4 9m-6.5-3h5"/></symbol>
+ <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M4 4l5 5m4 4 8 8"/></symbol>
+ <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/></symbol>
+ <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v16.5M8 7h8m-8 4h8"/></symbol>
+</svg>
+<div class="wrap">
+<header><div class="brand"><div class="logo"><svg class="ico"><use href="#icon-code"/></svg></div><div><h1>Algorithm Arena</h1><div class="sub">بنك أسئلة تحليل وتصميم الخوارزميات · By Ali Altaee</div></div></div><div class="pill">💾 الحفظ التلقائي مفعّل على هذا الجهاز</div></header>
+<section class="hero"><h2>تدرّب. اختبر نفسك. تابع تقدّمك. 🚀</h2><p>اختبارات تفاعلية تغطي المحاضرات التي تمت مراجعتها. لكل موضوع 10 أسئلة متنوعة بين الصح والخطأ والاختيارات، مع تصحيح فوري وشرح باللغة الإنجليزية، وحفظ إجاباتك وتقدمك حتى بعد إغلاق الصفحة. يمكنك إظهار الترجمة العربية للسؤال أو للاختيارات عند الحاجة.</p></section>
+<div class="stats">
+ <div class="stat"><b id="statDone">0</b><span>إجابات محفوظة</span></div><div class="stat"><b id="statCorrect">0</b><span>إجابات صحيحة</span></div>
+ <div class="stat"><b id="statTopics">0/8</b><span>مواضيع مكتملة</span></div><div class="stat"><b id="statPercent">0%</b><span>نسبة الدقة</span></div>
+</div>
+<div class="layout">
+<aside class="sidebar"><h3><svg class="ico"><use href="#icon-book"/></svg> اختر الموضوع</h3><div class="topics" id="topicList"></div><div class="note">كل موضوع يحتوي 10 أسئلة. يمكنك الرجوع لأي سؤال وتغيير إجابتك، وسيتم تحديث الحفظ والنتيجة تلقائياً.</div></aside>
+<main class="main">
+<div class="toolbar"><button class="btn primary" id="startBtn"><svg class="ico"><use href="#icon-code"/></svg> ابدأ / أعد الاختبار</button><button class="btn" id="shuffleBtn"><svg class="ico"><use href="#icon-shuffle"/></svg> ترتيب عشوائي</button><button class="btn soft" id="resetBtn"><svg class="ico"><use href="#icon-refresh"/></svg> مسح تقدم هذا الموضوع</button><select id="modeSelect"><option value="all">كل أنواع الأسئلة</option><option value="tf">صح وخطأ فقط</option><option value="mcq">اختيارات فقط</option></select><div class="progressbox"><div class="progressbar" id="progressBar"></div></div></div>
+<section class="quiz" id="quiz"><div class="empty">اختر موضوعاً من القائمة حتى تبدأ الاختبار ✨</div></section>
+<div class="note">ملاحظة حول التكرار: رقم التكرار يعكس عدد مرات ظهور السؤال نفسه أو صياغته المطابقة في ملف «قاعة B.pdf» (6 صفحات). الأسئلة التدريبية الجديدة موسومة بأنها غير موجودة في الملف. نصوص الأسئلة والاختيارات والإجابات باللغة الإنجليزية. الترجمة العربية تظهر عند الطلب وتحتاج إلى اتصال بالإنترنت.</div>
+</main></div></div>
+<script>
+const bank = [
+{title:"المفاهيم الأساسية والخوارزميات",desc:"Lecture 1 · General Concept",q:[
+["mcq","What is an algorithm?","A step-by-step procedure that follows instructions in a defined order to produce a required result",["A specific programming language","A step-by-step procedure that follows instructions in a defined order to produce a required result","A flowchart only","A type of database"],1,"An algorithm is a clear, organized set of instructions that can be implemented in different programming languages.",0],
+["tf","An algorithm must be written for one specific programming language.","False",["True","False"],1,"An algorithm is independent of a specific programming language and can be implemented in different languages.",0],
+["mcq","Which algorithm characteristic requires every step to be clear and unambiguous?","Definiteness",["Finiteness","Input","Definiteness","Output"],2,"Definiteness means every step is precise, clear, and unambiguous.",3],
+["mcq","Which characteristic requires an algorithm to stop after a finite number of steps?","Finiteness",["Effectiveness","Finiteness","Input","Independence"],1,"Finiteness means the algorithm terminates after a limited number of steps.",3],
+["tf","An algorithm may have zero or more well-defined inputs.","True",["True","False"],0,"An algorithm may require no input, so the number of inputs can be zero or more.",0],
+["tf","An algorithm should produce at least one well-defined output.","True",["True","False"],0,"An algorithm must produce at least one well-defined output.",0],
+["mcq","Which item is NOT one of the common data-structure algorithm categories listed in Lecture One?","Compile",["Search","Sort","Delete","Compile"],3,"The lecture lists Search, Sort, Insert, Update, and Delete.",0],
+["tf","Algorithms are generally designed independently of the underlying programming language.","True",["True","False"],0,"This is one of the key ideas in the lecture’s definition of an algorithm.",0],
+["mcq","Which characteristic means the algorithm can be carried out with available resources?","Feasibility",["Feasibility","Output","Finiteness","Input"],0,"Feasibility means that the steps can be carried out with the available resources.",0],
+["tf","Pseudocode and an algorithm are exactly identical concepts.","False",["True","False"],1,"An algorithm is the logical solution; pseudocode is a code-like way to describe it.",0]
+]},
+{title:"تحليل الخوارزميات والتعقيد",desc:"Lecture 1–2 · Algorithm Analysis",q:[
+["mcq","Which analysis is theoretical and performed before implementation?","Priori Analysis",["Posterior Analysis","Priori Analysis","Runtime profiling","Debugging"],1,"A priori analysis is a theoretical analysis performed before implementation.",0],
+["mcq","Which analysis measures actual running time on a target computer?","Posterior Analysis",["Priori Analysis","Posterior Analysis","Asymptotic proof","Flowchart analysis"],1,"A posteriori analysis is an empirical analysis performed after running the program on a computer.",0],
+["tf","Posterior analysis collects actual statistics such as running time and space required.","True",["True","False"],0,"This is the main idea of posterior (empirical) analysis.",0],
+["mcq","Which of the following grows fastest for large N?","O(2^N)",["O(N)","O(N log N)","O(N²)","O(2^N)"],3,"Among the given choices, exponential growth O(2^N) is the fastest.",3],
+["mcq","If an algorithm takes 1 + n + n² steps, its Big-O complexity is:","O(n²)",["O(1)","O(n)","O(n²)","O(n³)"],2,"Big-O keeps the fastest-growing term and ignores constants and lower-order terms.",3],
+["mcq","What is the overall complexity of two nested loops, with outer N iterations and inner M iterations?","O(N · M)",["O(N + M)","O(N²)","O(N · M)","O(log N)"],2,"The inner loop runs M times for each of the N outer-loop iterations, giving O(N × M).",3],
+["tf","The worst-case running time for an if-then-else structure is the time of the slower branch.","True",["True","False"],0,"For the worst case, use the cost of the slower branch, plus any condition-checking cost when applicable.",3],
+["mcq","Which term describes the amount of time an algorithm needs to finish?","Time Complexity",["Space Complexity","Time Complexity","Input size","Memory allocation"],1,"Time Complexity describes how an algorithm’s running time grows with input size.",0],
+["mcq","Which term describes memory required by an algorithm?","Space Complexity",["Time Complexity","Space Complexity","Posterior analysis","Output"],1,"Space Complexity measures the amount of memory required by an algorithm.",0],
+["tf","O(N²) becomes exactly twice as large whenever N doubles.","False",["True","False"],1,"When N doubles, a quadratic term becomes approximately four times as large, not twice as large.",3]
+]},
+{title:"Space Complexity",desc:"Lecture 1–3 · Fixed & Variable Space",q:[
+["mcq","What are the two main components of Space Complexity?","Fixed part and Variable part",["Input and Output","Fixed part and Variable part","Best and Worst case","Time and Processor"],1,"Total space consists of a fixed part and a variable part that depends on the input size or characteristics.",1],
+["tf","The fixed part of space complexity is independent of problem size.","True",["True","False"],0,"According to the lecture, basic variables, constants, and program size belong to the fixed part.",0],
+["tf","The variable part may include recursion stack space and dynamically allocated memory.","True",["True","False"],0,"These are examples of memory whose size can vary with the problem.",0],
+["mcq","Which formula represents space complexity in Lecture One?","S(x) = C + S(I)",["S(x) = C × I","S(x) = C + S(I)","S(x) = T(n) − C","S(x) = n²"],1,"C represents the fixed part, while S(I) represents the variable part related to the characteristics of instance I.",0],
+["mcq","An array whose size depends on n generally contributes what kind of space?","Variable space",["Fixed space","Variable space","No space","Only time"],1,"The array size depends on n, so it contributes variable space.",0],
+["tf","A simple scalar variable usually belongs to the fixed part when its size does not depend on input size.","True",["True","False"],0,"A simple variable with a fixed size belongs to the fixed part.",0],
+["mcq","What does Space Complexity measure?","Memory required during the algorithm life cycle",["Number of comparisons only","Memory required during the algorithm life cycle","Processor clock speed","Number of outputs"],1,"It is the amount of memory an algorithm needs throughout its execution life cycle.",0],
+["tf","Space complexity cannot be reused during program execution.","False",["True","False"],1,"This statement is false. Memory can be reused depending on program memory management and variable scope.",3],
+["mcq","A recursion call stack is an example of:","Variable space",["Fixed space only","Variable space","Input data","Output data"],1,"The call-stack depth may depend on input size, so it is variable space.",0],
+["tf","If an algorithm uses only a fixed number of extra variables, its auxiliary space can be O(1).","True",["True","False"],0,"A fixed number of extra variables requires constant auxiliary space, O(1).",0]
+]},
+{title:"Easy & Hard Problems و TSP",desc:"Lecture 3 · Complexity Classes",q:[
+["tf","The 2-Color Map problem is considered a hard problem that cannot be solved in polynomial time.","False",["True","False"],1,"The statement is false: 2-colorability can be solved efficiently.",3],
+["mcq","The 3-Color Map problem belongs to which class in the question bank?","NP-complete",["P","NP-complete","Easy Problems","O(1)"],1,"The answer indicated in the question bank is NP-complete.",3],
+["tf","All NP-complete problems have proven efficient algorithms.","False",["True","False"],1,"No efficient algorithms are known for all NP-complete problems; the open question is the relationship between P and NP.",3],
+["tf","The 4-Color Map problem is classified as a hard problem.","False",["True","False"],1,"The Four Color Theorem states that any planar map can be colored with no more than four colors.",3],
+["mcq","What is the goal of the Travelling Salesman Problem?","Visit every city once and return to the start with minimum total distance",["Visit one city only","Visit every city once and return to the start with minimum total distance","Find the largest edge","Build a minimum spanning tree"],1,"TSP seeks the shortest tour that visits every city exactly once and returns to the starting city.",0],
+["mcq","In a symmetric TSP, what is true about travel costs?","Distance from A to B equals distance from B to A",["A to B always differs from B to A","Distance from A to B equals distance from B to A","There are no cycles","The graph must be directed"],1,"In a symmetric TSP, the travel cost between two cities is the same in both directions.",0],
+["mcq","What is the key difference in an asymmetric TSP?","Travel cost may depend on direction",["Every edge has equal weight","Travel cost may depend on direction","There is no starting city","Cities may be skipped"],1,"In an asymmetric TSP, the cost from A to B may differ from the cost from B to A.",1],
+["tf","For an undirected symmetric TSP, a route and its reverse represent the same cycle.","True",["True","False"],0,"In an undirected graph, reversing a tour does not create a different cycle when the starting point is fixed.",0],
+["mcq","A Hamilton circuit must:","Visit every vertex exactly once and return to the start",["Visit one vertex repeatedly","Visit every vertex exactly once and return to the start","Avoid the starting vertex","Use only directed edges"],1,"This is the definition of a Hamilton circuit used in TSP problems.",0],
+["mcq","Why is the study of NP-complete problems significant?","It helps understand limits of efficient computation and reductions",["It proves every problem is easy","It helps understand limits of efficient computation and reductions","It removes the need for algorithms","It guarantees O(1) solutions"],1,"These problems help us understand the limits of efficient computation and how problems relate through reductions.",1]
+]},
+{title:"Brute Force Algorithm",desc:"Lecture · Exhaustive Search & TSP",q:[
+["mcq","What is the main idea of a brute-force approach?","Try all possible candidates and select a valid/best one",["Use only random guesses","Try all possible candidates and select a valid/best one","Always divide in half","Store only one candidate"],1,"Brute Force examines possible candidates without using problem structure to reduce the search.",0],
+["tf","If every possible Hamilton circuit is examined, brute force can identify the shortest one.","True",["True","False"],0,"Examining every possible tour and choosing the shortest guarantees the optimal tour.",0],
+["mcq","What is a major disadvantage of brute force?","It can require a very large amount of work",["It never finds a solution","It can require a very large amount of work","It cannot compare values","It uses no input"],1,"The number of possibilities can grow very rapidly as the problem size increases.",0],
+["mcq","In the lecture's string-search example, what is the time complexity stated for brute force?","O(mn)",["O(1)","O(log n)","O(mn)","O(n log n)"],2,"In the string-search example, m is the text length and n is the pattern length; the stated complexity is O(mn).",0],
+["tf","The number of Hamilton circuits can grow factorially as the number of vertices increases.","True",["True","False"],0,"The number of possible arrangements grows roughly factorially, making exhaustive checking expensive.",0],
+["mcq","For 5 vertices, how many directed/order permutations are shown in the lecture table?","24",["5","12","24","120"],2,"The lecture table lists 24 possibilities for 5 vertices.",0],
+["mcq","For 6 vertices, how many circuits are listed in the lecture table?","120",["24","120","720","5,040"],1,"The lecture table lists 120 possibilities for 6 vertices.",0],
+["tf","Brute force is guaranteed to find the optimal circuit only when all relevant possibilities are checked correctly.","True",["True","False"],0,"The guarantee depends on correctly checking every relevant possibility without missing a valid solution.",0],
+["mcq","What does an inefficient algorithm mean in this lecture context?","Its number of steps grows disproportionately with problem size",["It has no output","Its number of steps grows disproportionately with problem size","It uses a flowchart","It always runs in O(1)"],1,"An algorithm is inefficient when its step count grows disproportionately as the problem size increases.",0],
+["mcq","In the Spring Break example from the lecture, what is the minimum tour cost?","279",["271","279","281","284"],1,"According to the six-tour calculation in the lecture example, the minimum cost is 279.",0]
+]},
+{title:"Greedy Algorithm",desc:"Lecture · Local vs Global Optimum",q:[
+["mcq","What is the central idea of a Greedy Algorithm?","Choose the locally best option at each step",["Explore every possible solution","Choose the locally best option at each step","Always undo the last decision","Use recursion only"],1,"A greedy algorithm chooses the best local option at each step.",0],
+["tf","A sequence of locally optimal choices always guarantees a globally optimal solution.","False",["True","False"],1,"Not always. A sequence of locally best choices can lead to a globally suboptimal result.",0],
+["mcq","What does Locally Optimal mean?","Best choice at the current step",["Best possible complete solution","Best choice at the current step","Random choice","Worst choice"],1,"It means the best choice among the options available at the current step.",0],
+["mcq","What does Globally Optimal mean?","Best overall solution to the complete problem",["Best choice at one step","Best overall solution to the complete problem","First solution found","Largest local edge"],1,"A globally optimal solution is the best solution for the entire problem.",0],
+["tf","Only some optimization problems can be solved correctly using a greedy strategy.","True",["True","False"],0,"Greedy methods do not work for every optimization problem; their suitability depends on the problem’s properties.",0],
+["mcq","In the special graph example, the greedy path cost is:","7",["5","7","13","23"],1,"In the special example, the greedy path uses weights 1, 2, and 4, for a total cost of 7.",0],
+["mcq","In the multi-stage graph example, what is the greedy path cost?","23",["7","13","23","29"],2,"The greedy path v0 → v1,2 → v2,1 → v3 has a total cost of 1 + 9 + 13 = 23.",0],
+["mcq","What is the optimal path cost in the multi-stage graph example?","7",["7","13","23","31"],0,"The optimal path v0 → v1,1 → v2,2 → v3 has a total cost of 3 + 3 + 1 = 7.",0],
+["tf","A greedy algorithm may fail because the best immediate edge may lead to a worse total path.","True",["True","False"],0,"A local choice does not necessarily account for its effect on the rest of the path.",0],
+["mcq","Which statement best describes the limitation of greedy methods?","They cannot make decisions",["They cannot make decisions","Local optimality does not always imply global optimality","They always need exponential time","They only work on arrays"],0,"This is the key takeaway from the lecture example.",0]
+]},
+{title:"Divide and Conquer",desc:"Lecture 10 · Quick Sort & Merge Sort",q:[
+["mcq","What are the three main stages of Divide and Conquer?","Divide, Conquer, Combine",["Read, Write, Print","Divide, Conquer, Combine","Sort, Search, Delete","Input, Output, Stop"],1,"Divide the problem, solve the subproblems, and then combine their results.",0],
+["tf","Divide and Conquer breaks a problem into smaller subproblems of the same type.","True",["True","False"],0,"This is the core idea of the Divide and Conquer strategy.",0],
+["mcq","In Quick Sort, what is the Pivot?","An element used to partition the array",["The first sorted element always","An element used to partition the array","The array length","A temporary file"],1,"Elements are compared with the pivot and partitioned into smaller and greater-than-or-equal groups.",0],
+["tf","Quick Sort can sort in place by moving elements within the array.","True",["True","False"],0,"The lecture explains that sorting can be performed in place within the same array.",0],
+["mcq","What is the average time complexity of Quick Sort?","O(n log n)",["O(1)","O(n)","O(n log n)","O(n²)"],2,"The average time complexity of Quick Sort is O(n log n).",0],
+["mcq","What is the worst-case time complexity of Quick Sort?","O(n²)",["O(n log n)","O(n²)","O(log n)","O(2^n)"],1,"This occurs when the partition is highly unbalanced, such as splitting into sizes 1 and n − 1.",0],
+["mcq","What is the best-case recurrence relation for Quick Sort?","T(n)=O(n)+2T(n/2)",["T(n)=T(n−1)+O(1)","T(n)=O(n)+2T(n/2)","T(n)=2T(n)+1","T(n)=O(log n)"],1,"In the best case, the input is divided into two roughly equal halves, with linear partitioning work.",0],
+["tf","Merge Sort divides data into smaller parts and merges the sorted parts.","True",["True","False"],0,"This is the central idea of Merge Sort.",0],
+["mcq","What does the Base Case do in recursive Quick Sort?","Stops recursion when the list has at most one element",["Sorts the largest array","Stops recursion when the list has at most one element","Chooses two pivots","Doubles the array"],1,"A list with zero or one element is already sorted, so it can be returned as it is.",0],
+["mcq","In the lecture's Quick Sort pseudocode, elements smaller than Pivot are placed in:","less",["greater","pivotList","less","resultOnly"],2,"The less list contains all elements that satisfy x < pivot.",0]
+]},
+{title:"Dynamic Programming",desc:"Lecture 11 · Fibonacci & Overlapping Subproblems",q:[
+["mcq","What is Dynamic Programming?","Solve subproblems once, store results, and reuse them",["Repeat every calculation","Solve subproblems once, store results, and reuse them","Sort only arrays","Avoid storing results"],1,"The main idea is to store subproblem results so they do not need to be calculated again.",0],
+["mcq","Which two properties are key for Dynamic Programming?","Optimal Substructure and Overlapping Subproblems",["Iteration and Compilation","Optimal Substructure and Overlapping Subproblems","Input and Output","Pivot and Partition"],1,"These two properties help identify when Dynamic Programming is suitable.",0],
+["tf","Overlapping Subproblems means the same smaller problems appear repeatedly.","True",["True","False"],0,"Overlapping subproblems are the same smaller problems that recur while building a solution.",0],
+["tf","Optimal Substructure means an optimal solution can be built from optimal solutions to subproblems.","True",["True","False"],0,"This is the meaning of optimal substructure.",0],
+["mcq","What are the base values of Fibonacci in this lecture?","F(1)=1 and F(2)=1",["F(1)=0 and F(2)=1","F(1)=1 and F(2)=1","F(1)=2 and F(2)=3","F(1)=1 and F(2)=2"],1,"The lecture uses the Fibonacci sequence 1, 1, 2, 3, 5, ...",0],
+["mcq","What is the Fibonacci recurrence for n ≥ 3?","F(n)=F(n−1)+F(n−2)",["F(n)=F(n−1)−F(n−2)","F(n)=F(n−1)+F(n−2)","F(n)=2F(n−1)","F(n)=n²"],1,"Each term is the sum of the two preceding terms.",0],
+["mcq","What is F(6) using the lecture's Fibonacci sequence 1,1,2,3,5,...?","8",["5","6","8","13"],2,"F(3)=2, F(4)=3, F(5)=5, F(6)=8.",0],
+["tf","Recursive Fibonacci may calculate the same subproblem multiple times.","True",["True","False"],0,"For example, F(3) appears in more than one branch of the recursion tree.",0],
+["mcq","How does Dynamic Programming improve recursive Fibonacci?","By storing previously computed values",["By choosing a random pivot","By storing previously computed values","By removing base cases","By using more recursive calls"],1,"Store computed values and reuse them instead of recalculating them.",0],
+["tf","Quick Sort and Merge Sort are generally not Dynamic Programming examples because their subproblems do not overlap in the required way.","True",["True","False"],0,"As explained in the lecture, their subproblems do not overlap in the way required for Dynamic Programming.",0]
+]}
+];
+const BANK_REPEAT = {
+"algorithm finite":3,"nested loops":3,"3-color":3,"flowchart":3,"fastest complexity":3,"big o polynomial":3,"definiteness":3,
+"2-color":3,"space reuse":3,"if else worst":3,"algorithm pseudocode":0,"np efficient":3,"priori posterior":3,"symmetric tsp count":3,"4-color hard":3,"effectiveness":3,"quadratic doubles":3,
+"space components":1,"linear logarithmic":1,"symmetric asymmetric":1,"best worst compare":2,"np significance":1
+};
+function bankRepeat(key){return BANK_REPEAT[key]??0}
+const allTopics=bank.map((t,i)=>({...t,id:i}));
+let current=0, order=[], index=0, shuffled=false, answers=JSON.parse(localStorage.getItem("arenaAnswers")||"{}"), mode="all", submitted=false;
+const el=id=>document.getElementById(id);
+function qKey(ti,qi){return ti+"_"+qi}
+function filteredQuestions(){const qs=bank[current].q.map((q,i)=>({q,i}));return mode==="all"?qs:qs.filter(x=>x.q[0]===mode)}
+function buildOrder(){order=filteredQuestions().map(x=>x.i);if(shuffled)order.sort(()=>Math.random()-.5);index=0;submitted=false;render()}
+function save(){localStorage.setItem("arenaAnswers",JSON.stringify(answers));updateStats()}
+function updateStats(){
+ let done=0,correct=0,completed=0;
+ bank.forEach((t,ti)=>{let topicDone=0;t.q.forEach((q,qi)=>{const a=answers[qKey(ti,qi)];if(a){done++;topicDone++;if(a.value===q[4])correct++}});if(topicDone===t.q.length)completed++});
+ el("statDone").textContent=done;el("statCorrect").textContent=correct;el("statTopics").textContent=completed+"/"+bank.length;el("statPercent").textContent=done?Math.round(correct/done*100)+"%":"0%";
+}
+const topicIcons=["icon-braces","icon-chart","icon-cpu","icon-map","icon-search","icon-target","icon-layers","icon-brain"];
+function icon(name){return `<svg class="ico" aria-hidden="true"><use href="#${name}"/></svg>`}
+function renderTopics(){
+ el("topicList").innerHTML=bank.map((t,i)=>{let n=t.q.filter((q,j)=>answers[qKey(i,j)]).length;return `<button class="topic ${i===current?'active':''}" data-i="${i}"><span class="topic-main"><span class="topic-icon">${icon(topicIcons[i])}</span><span class="topic-copy"><strong>${i+1}. ${t.title}</strong><small>${t.desc}</small></span></span><span class="count">${n}/10</span></button>`}).join("");
+ document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{current=+b.dataset.i;renderTopics();buildOrder()});
+}
+
+const translationCache=new Map();
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function translateToArabic(text){
+ const key=String(text);if(translationCache.has(key))return translationCache.get(key);
+ const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q='+encodeURIComponent(key);
+ const response=await fetch(endpoint,{method:'GET'});if(!response.ok)throw new Error('Translation service unavailable');
+ const data=await response.json();const translated=(data[0]||[]).map(part=>part[0]||'').join('').trim();
+ if(!translated)throw new Error('No translation returned');translationCache.set(key,translated);return translated;
+}
+function translationFallback(text){
+ const link='https://translate.google.com/?sl=en&tl=ar&text='+encodeURIComponent(text)+'&op=translate';
+ return `<p>تعذر جلب الترجمة داخل الصفحة. تأكد من اتصال الإنترنت، أو <a href="${link}" target="_blank" rel="noopener noreferrer">افتح الترجمة في Google Translate</a>.</p>`;
+}
+function bindTranslations(q){
+ const qb=el('translateQuestionBtn'),ob=el('translateOptionsBtn'),qp=el('questionTranslation'),op=el('optionsTranslation');
+ qb.onclick=async()=>{
+  if(qp.classList.contains('show')){qp.classList.remove('show');qb.innerHTML=icon('icon-translate')+' إظهار ترجمة السؤال';return;}
+  qb.disabled=true;qb.textContent='جارٍ ترجمة السؤال...';qp.classList.add('show');qp.innerHTML='جارٍ الترجمة...';
+  try{const translated=await translateToArabic(q[1]);qp.innerHTML='<strong>الترجمة العربية للسؤال</strong><p>'+escapeHTML(translated)+'</p>';qb.innerHTML=icon('icon-translate')+' إخفاء ترجمة السؤال';}
+  catch(err){qp.innerHTML=translationFallback(q[1]);qb.innerHTML=icon('icon-translate')+' ترجمة السؤال';}
+  finally{qb.disabled=false;}
+ };
+ ob.onclick=async()=>{
+  if(op.classList.contains('show')){op.classList.remove('show');ob.innerHTML=icon('icon-translate')+' إظهار ترجمة الاختيارات';return;}
+  ob.disabled=true;ob.textContent='جارٍ ترجمة الاختيارات...';op.classList.add('show');op.innerHTML='جارٍ ترجمة الاختيارات...';
+  try{const translations=await Promise.all(q[3].map(x=>translateToArabic(x)));op.innerHTML='<strong>ترجمة الاختيارات</strong>'+translations.map((x,i)=>`<div><b>${q[0]==='tf'?(i===0?'✓':'✕'):String.fromCharCode(65+i)}.</b> ${escapeHTML(x)}</div>`).join('');ob.innerHTML=icon('icon-translate')+' إخفاء ترجمة الاختيارات';}
+  catch(err){op.innerHTML=translationFallback(q[3].join('\n'));ob.innerHTML=icon('icon-translate')+' ترجمة الاختيارات';}
+  finally{ob.disabled=false;}
+ };
+}
+function render(){
+ const qs=filteredQuestions();renderTopics();const qidx=order[index];
+ el("progressBar").style.width=(qs.length?((index+1)/qs.length*100):0)+"%";
+ if(qidx===undefined){el("quiz").innerHTML='<div class="empty">لا توجد أسئلة بهذا النوع في الموضوع.</div>';return}
+ const q=bank[current].q[qidx],saved=answers[qKey(current,qidx)],type=q[0]==="tf"?"True / False":"Multiple Choice";
+ const repeat=q[6]||0;
+ let opts=q[3].map((o,i)=>`<button class="option ${saved&&saved.value===i?'selected':''} ${saved&&i===q[4]?'correct':''} ${saved&&saved.value===i&&saved.value!==q[4]?'wrong':''}" data-opt="${i}"><span class="key">${q[0]==="tf"?(i===0?"✓":"✕"):String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("");
+ let feedback=saved?`<div class="feedback show ${saved.value===q[4]?'good':'bad'}"><strong>${saved.value===q[4]?'Correct answer! 🎉':'Not quite. Review the explanation and try again.'}</strong><div class="explain">${q[5]}</div></div>`:"";
+ el("quiz").innerHTML=`<div class="qmeta"><span class="badge">${type}</span><span>Question ${index+1} of ${qs.length} · ${bank[current].title}</span><span class="repeat">${repeat>0?'📄 ظهر في قاعة B: '+repeat+' مرات':'🧩 سؤال تدريبي · غير موجود في قاعة B'}</span></div><div class="question">${q[1]}</div><div class="translation-tools"><button class="btn soft" id="translateQuestionBtn"><svg class="ico"><use href="#icon-translate"/></svg> ترجمة السؤال</button><button class="btn soft" id="translateOptionsBtn"><svg class="ico"><use href="#icon-translate"/></svg> ترجمة الاختيارات</button></div><div class="translation-box" id="questionTranslation"></div><div class="options">${opts}</div><div class="option-translation-list" id="optionsTranslation"></div>${feedback}<div class="qfooter"><button class="btn" id="prevBtn" ${index===0?'disabled':''}>→ السابق</button><span class="sub">${saved?'تم حفظ إجابتك تلقائياً':'Select an answer to see instant feedback'}</span><button class="btn primary" id="nextBtn">${index===qs.length-1?'إنهاء / النتيجة':'التالي ←'}</button></div>`;
+ document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{answers[qKey(current,qidx)]={value:+b.dataset.opt};save();render()});
+ bindTranslations(q);
+ el("prevBtn").onclick=()=>{if(index>0){index--;render()}};
+ el("nextBtn").onclick=()=>{if(index<qs.length-1){index++;render()}else showResult()};
+}
+function showResult(){
+ const qs=filteredQuestions();let correct=0,done=0;qs.forEach(({q,i})=>{let a=answers[qKey(current,i)];if(a){done++;if(a.value===q[4])correct++}});
+ const pct=done?Math.round(correct/done*100):0;
+ el("quiz").innerHTML=`<div class="result show"><div class="badge">اكتمل الاختبار</div><h2>${bank[current].title}</h2><div class="score">${correct}/${qs.length}</div><p>أجبت عن ${done} سؤال · الدقة ضمن الأسئلة المجابة ${pct}%</p><p class="sub">${pct>=80?'ممتاز! استمر على هذا المستوى 👏':pct>=60?'جيد، راجع الأسئلة التي أخطأت بها.':'لا تستعجل، أعد المحاولة وراجع الشرح.'}</p><button class="btn primary" id="retry">إعادة الاختبار</button> <button class="btn" id="backQ">مراجعة الأسئلة</button></div>`;
+ el("retry").onclick=()=>buildOrder();el("backQ").onclick=()=>{index=0;render()};
+}
+el("startBtn").onclick=()=>buildOrder();
+el("shuffleBtn").onclick=()=>{shuffled=!shuffled;el("shuffleBtn").textContent=shuffled?"🔀 العشوائي مفعّل":"🔀 ترتيب عشوائي";buildOrder()};
+el("resetBtn").onclick=()=>{if(confirm("تمسح إجابات هذا الموضوع فقط؟")){bank[current].q.forEach((q,i)=>delete answers[qKey(current,i)]);save();buildOrder()}};
+el("modeSelect").onchange=e=>{mode=e.target.value;buildOrder()};
+renderTopics();updateStats();buildOrder();
+</script>
+</body></html>
