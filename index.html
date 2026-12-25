@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>Algorithm Arena | بنك أسئلة الخوارزميات</title>
+<style>
+:root{--bg:#0b1020;--panel:#121b33;--panel2:#182440;--line:#2a385b;--text:#edf3ff;--muted:#9eaccb;--cyan:#62e6df;--purple:#a78bfa;--green:#48d597;--red:#ff7185;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2850 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#091329;font-size:25px;font-weight:bold;box-shadow:0 8px 30px #62e6df30}
+h1{font-size:clamp(20px,3vw,30px);margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(120deg,#18294c,#17203a 65%,#29204a);border:1px solid #33466e;border-radius:24px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"⌘";position:absolute;left:25px;top:-30px;font-size:150px;color:#ffffff08;font-weight:bold}
+.hero h2{font-size:25px;margin:0 0 9px}.hero p{color:#b7c6e5;line-height:1.8;margin:0;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.stat b{font-size:25px;display:block;color:var(--cyan)}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;position:sticky;top:12px}
+.sidebar h3{margin:5px 8px 12px;font-size:15px}.topic{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;background:transparent;color:var(--text);padding:12px;border-radius:12px;margin:4px 0;border:1px solid transparent}
+.topic:hover,.topic.active{background:#202e4e;border-color:#3b527f}.topic small{color:var(--muted);display:block;margin-top:4px}.topic .count{background:#273758;color:var(--cyan);border-radius:20px;padding:5px 8px;font-size:11px}
+.main{min-width:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
+.btn{padding:10px 14px;border-radius:11px;background:#263655;color:var(--text);border:1px solid #3b4d71}.btn.primary{background:linear-gradient(110deg,#48d9d2,#8c9cff);color:#071326;font-weight:bold;border:0}.btn.soft{background:#1b2946}.btn:disabled{opacity:.4;cursor:not-allowed}
+select{background:#182440;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.progressbox{height:8px;background:#202c48;border-radius:99px;overflow:hidden;flex:1;min-width:120px}.progressbar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.25s}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3vw,28px);min-height:430px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:18px;flex-wrap:wrap}
+.badge{padding:6px 10px;border-radius:99px;background:#263655;color:var(--cyan);font-size:11px}
+.repeat{color:var(--gold);border:1px solid #68552a;background:#3b311b;padding:6px 9px;border-radius:9px;font-size:11px}
+.question{font-size:clamp(18px,2.5vw,23px);line-height:1.8;margin:8px 0 20px;white-space:pre-wrap}
+.options{display:grid;gap:10px}.option{background:#182440;color:var(--text);border:1px solid #304365;padding:14px 15px;border-radius:13px;text-align:right;display:flex;gap:12px;align-items:center;line-height:1.6;transition:.15s}
+.option:hover{border-color:var(--cyan);transform:translateY(-1px)}.option.selected{border-color:var(--cyan);background:#163b49}.option.correct{border-color:var(--green);background:#123b34}.option.wrong{border-color:var(--red);background:#472433}
+.key{width:28px;height:28px;border-radius:8px;background:#2a3b5e;display:grid;place-items:center;flex-shrink:0;color:#c9d8f6;font-weight:bold}
+.feedback{margin-top:16px;padding:14px;border-radius:13px;line-height:1.8;display:none}.feedback.show{display:block}.feedback.good{background:#123b34;border:1px solid #267a60}.feedback.bad{background:#472433;border:1px solid #944357}
+.explain{font-size:13px;color:#c6d3eb;margin-top:5px}
+.qfooter{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.result{display:none;text-align:center;padding:25px}.result.show{display:block}.score{font-size:52px;color:var(--cyan);font-weight:bold;margin:10px}
+.empty{text-align:center;color:var(--muted);padding:35px}
+.note{color:var(--muted);font-size:12px;line-height:1.8;margin-top:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{padding:12px}.hero{padding:18px}.topics{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.qfooter .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">A</div><div><h1>Algorithm Arena</h1><div class="sub">بنك أسئلة تحليل وتصميم الخوارزميات · By Ali Altaee</div></div></div><div class="pill">💾 الحفظ التلقائي مفعّل على هذا الجهاز</div></header>
+<section class="hero"><h2>تدرّب. اختبر نفسك. تابع تقدّمك. 🚀</h2><p>اختبارات تفاعلية تغطي المحاضرات التي تمت مراجعتها. لكل موضوع 10 أسئلة متنوعة بين الصح والخطأ والاختيارات، مع تصحيح فوري وشرح مختصر وحفظ إجاباتك وتقدمك حتى بعد إغلاق الصفحة.</p></section>
+<div class="stats">
+ <div class="stat"><b id="statDone">0</b><span>إجابات محفوظة</span></div><div class="stat"><b id="statCorrect">0</b><span>إجابات صحيحة</span></div>
+ <div class="stat"><b id="statTopics">0/8</b><span>مواضيع مكتملة</span></div><div class="stat"><b id="statPercent">0%</b><span>نسبة الدقة</span></div>
+</div>
+<div class="layout">
+<aside class="sidebar"><h3>📚 اختر الموضوع</h3><div class="topics" id="topicList"></div><div class="note">كل موضوع يحتوي 10 أسئلة. يمكنك الرجوع لأي سؤال وتغيير إجابتك، وسيتم تحديث الحفظ والنتيجة تلقائياً.</div></aside>
+<main class="main">
+<div class="toolbar"><button class="btn primary" id="startBtn">ابدأ / أعد الاختبار</button><button class="btn" id="shuffleBtn">🔀 ترتيب عشوائي</button><button class="btn soft" id="resetBtn">مسح تقدم هذا الموضوع</button><select id="modeSelect"><option value="all">كل أنواع الأسئلة</option><option value="tf">صح وخطأ فقط</option><option value="mcq">اختيارات فقط</option></select><div class="progressbox"><div class="progressbar" id="progressBar"></div></div></div>
+<section class="quiz" id="quiz"><div class="empty">اختر موضوعاً من القائمة حتى تبدأ الاختبار ✨</div></section>
+<div class="note">ملاحظة حول التكرار: رقم التكرار يعكس عدد مرات ظهور السؤال نفسه أو صياغته المطابقة في ملف «قاعة B.pdf» (6 صفحات). الأسئلة التدريبية الجديدة موسومة بأنها غير موجودة في الملف. الأسئلة من قاعة B تم الحفاظ على معناها، مع تنقيح الصياغة عند الحاجة.</div>
+</main></div></div>
+<script>
+const bank = [
+{title:"المفاهيم الأساسية والخوارزميات",desc:"Lecture 1 · General Concept",q:[
+["mcq","What is an algorithm?","إجراء خطوة بخطوة ينفّذ تعليمات بترتيب محدد للوصول إلى ناتج مطلوب",["لغة برمجة محددة","إجراء خطوة بخطوة ينفّذ تعليمات بترتيب محدد للوصول إلى ناتج مطلوب","مخطط رسومي فقط","نوع من قواعد البيانات"],1,"الخوارزمية مجموعة تعليمات واضحة ومنظمة، ويمكن تنفيذها بلغات برمجة مختلفة.",0],
+["tf","An algorithm must be written for one specific programming language.","صح",["صح","خطأ"],1,"الخوارزمية مستقلة عن لغة البرمجة ويمكن تنفيذها بأكثر من لغة.",0],
+["mcq","Which algorithm characteristic requires every step to be clear and unambiguous?","Definiteness",["Finiteness","Input","Definiteness","Output"],2,"Definiteness تعني أن كل خطوة واضحة ولا تحتمل أكثر من معنى.",3],
+["mcq","Which characteristic requires an algorithm to stop after a finite number of steps?","Finiteness",["Effectiveness","Finiteness","Input","Independence"],1,"Finiteness تعني أن الخوارزمية تنتهي بعد عدد محدود من الخطوات.",3],
+["tf","An algorithm may have zero or more well-defined inputs.","صح",["صح","خطأ"],0,"قد لا تحتاج الخوارزمية إلى مدخلات، لذلك يمكن أن يكون عدد المدخلات صفراً أو أكثر.",0],
+["tf","An algorithm should produce at least one well-defined output.","صح",["صح","خطأ"],0,"من خصائص الخوارزمية أن يكون لها مخرج واحد أو أكثر.",0],
+["mcq","Which item is NOT one of the common data-structure algorithm categories listed in Lecture One?","Compile",["Search","Sort","Delete","Compile"],3,"المحاضرة تذكر Search وSort وInsert وUpdate وDelete.",0],
+["tf","Algorithms are generally designed independently of the underlying programming language.","صح",["صح","خطأ"],0,"هذه من الأفكار الأساسية لتعريف الخوارزمية في المحاضرة.",0],
+["mcq","Which characteristic means the algorithm can be carried out with available resources?","Feasibility",["Feasibility","Output","Finiteness","Input"],0,"Feasibility تعني أن تنفيذ الخطوات ممكن ضمن الموارد المتاحة.",0],
+["tf","Pseudocode and an algorithm are exactly identical concepts.","خطأ",["صح","خطأ"],1,"الخوارزمية هي الحل المنطقي، أما Pseudocode فهو أسلوب شبه برمجي للتعبير عنها.",0]
+]},
+{title:"تحليل الخوارزميات والتعقيد",desc:"Lecture 1–2 · Algorithm Analysis",q:[
+["mcq","Which analysis is theoretical and performed before implementation?","Priori Analysis",["Posterior Analysis","Priori Analysis","Runtime profiling","Debugging"],1,"Priori Analysis تحليل نظري قبل التنفيذ الفعلي.",0],
+["mcq","Which analysis measures actual running time on a target computer?","Posterior Analysis",["Priori Analysis","Posterior Analysis","Asymptotic proof","Flowchart analysis"],1,"Posterior Analysis تحليل تجريبي بعد تنفيذ البرنامج على الجهاز.",0],
+["tf","Posterior analysis collects actual statistics such as running time and space required.","صح",["صح","خطأ"],0,"هذا هو جوهر التحليل اللاحق أو التجريبي.",0],
+["mcq","Which of the following grows fastest for large N?","O(2^N)",["O(N)","O(N log N)","O(N²)","O(2^N)"],3,"من الخيارات المعطاة، النمو الأسي O(2^N) هو الأسرع.",3],
+["mcq","If an algorithm takes 1 + n + n² steps, its Big-O complexity is:","O(n²)",["O(1)","O(n)","O(n²)","O(n³)"],2,"نحتفظ بالحد الأعلى نمواً ونهمل الثوابت والحدود الأقل.",3],
+["mcq","What is the overall complexity of two nested loops, with outer N iterations and inner M iterations?","O(N · M)",["O(N + M)","O(N²)","O(N · M)","O(log N)"],2,"كل دورة خارجية تنفذ M مرة، وتتكرر N مرة، فيكون الناتج N×M.",3],
+["tf","The worst-case running time for an if-then-else structure is the time of the slower branch.","صح",["صح","خطأ"],0,"في أسوأ حالة نأخذ زمن الفرع الأبطأ، مع إضافة كلفة التحقق إن لزم.",3],
+["mcq","Which term describes the amount of time an algorithm needs to finish?","Time Complexity",["Space Complexity","Time Complexity","Input size","Memory allocation"],1,"Time Complexity يقيس نمو زمن التنفيذ بحسب حجم المدخلات.",0],
+["mcq","Which term describes memory required by an algorithm?","Space Complexity",["Time Complexity","Space Complexity","Posterior analysis","Output"],1,"Space Complexity يقيس مقدار الذاكرة المطلوبة.",0],
+["tf","O(N²) becomes exactly twice as large whenever N doubles.","خطأ",["صح","خطأ"],1,"عند مضاعفة N، الحد التربيعي يصبح أربع مرات تقريباً، وليس مرتين.",3]
+]},
+{title:"Space Complexity",desc:"Lecture 1–3 · Fixed & Variable Space",q:[
+["mcq","What are the two main components of Space Complexity?","Fixed part and Variable part",["Input and Output","Fixed part and Variable part","Best and Worst case","Time and Processor"],1,"المساحة الكلية تتكون من جزء ثابت وجزء متغير يعتمد على حجم/خصائص المدخلات.",1],
+["tf","The fixed part of space complexity is independent of problem size.","صح",["صح","خطأ"],0,"المتغيرات والثوابت الأساسية وحجم البرنامج تمثل الجزء الثابت وفق المحاضرة.",0],
+["tf","The variable part may include recursion stack space and dynamically allocated memory.","صح",["صح","خطأ"],0,"هذه أمثلة على ذاكرة يتغير حجمها تبعاً للمشكلة.",0],
+["mcq","Which formula represents space complexity in Lecture One?","S(x) = C + S(I)",["S(x) = C × I","S(x) = C + S(I)","S(x) = T(n) − C","S(x) = n²"],1,"C الجزء الثابت و S(I) الجزء المتغير المرتبط بخصائص الحالة I.",0],
+["mcq","An array whose size depends on n generally contributes what kind of space?","Variable space",["Fixed space","Variable space","No space","Only time"],1,"حجم المصفوفة يعتمد على n، لذلك تمثل مساحة متغيرة.",0],
+["tf","A simple scalar variable usually belongs to the fixed part when its size does not depend on input size.","صح",["صح","خطأ"],0,"المتغير البسيط ذو الحجم الثابت يعد جزءاً ثابتاً.",0],
+["mcq","What does Space Complexity measure?","Memory required during the algorithm life cycle",["Number of comparisons only","Memory required during the algorithm life cycle","Processor clock speed","Number of outputs"],1,"هي مقدار الذاكرة التي تحتاجها الخوارزمية خلال دورة حياتها.",0],
+["tf","Space complexity cannot be reused during program execution.","خطأ",["صح","خطأ"],1,"العبارة غير صحيحة؛ الذاكرة يمكن إعادة استخدامها بحسب إدارة البرنامج ونطاق المتغيرات.",3],
+["mcq","A recursion call stack is an example of:","Variable space",["Fixed space only","Variable space","Input data","Output data"],1,"عمق الاستدعاء قد يعتمد على حجم الإدخال، لذلك يعد مساحة متغيرة.",0],
+["tf","If an algorithm uses only a fixed number of extra variables, its auxiliary space can be O(1).","صح",["صح","خطأ"],0,"عدد ثابت من المتغيرات الإضافية يعني مساحة ثابتة O(1).",0]
+]},
+{title:"Easy & Hard Problems و TSP",desc:"Lecture 3 · Complexity Classes",q:[
+["tf","The 2-Color Map problem is considered a hard problem that cannot be solved in polynomial time.","خطأ",["صح","خطأ"],1,"السؤال موجود في قاعة B، والعبارة خاطئة؛ 2-colorability يمكن حلها بكفاءة.",3],
+["mcq","The 3-Color Map problem belongs to which class in the question bank?","NP-complete",["P","NP-complete","Easy Problems","O(1)"],1,"الإجابة المحددة في سؤال قاعة B هي NP-complete.",3],
+["tf","All NP-complete problems have proven efficient algorithms.","خطأ",["صح","خطأ"],1,"لا توجد خوارزميات فعالة معروفة لجميع مسائل NP-complete؛ والسؤال المفتوح هو P مقابل NP.",3],
+["tf","The 4-Color Map problem is classified as a hard problem.","خطأ",["صح","خطأ"],1,"بحسب نظرية الألوان الأربعة يمكن تلوين أي خريطة مستوية بأربعة ألوان على الأكثر.",3],
+["mcq","What is the goal of the Travelling Salesman Problem?","Visit every city once and return to the start with minimum total distance",["Visit one city only","Visit every city once and return to the start with minimum total distance","Find the largest edge","Build a minimum spanning tree"],1,"TSP تبحث عن أقصر دورة تزور كل مدينة مرة واحدة ثم تعود للبداية.",0],
+["mcq","In a symmetric TSP, what is true about travel costs?","Distance from A to B equals distance from B to A",["A to B always differs from B to A","Distance from A to B equals distance from B to A","There are no cycles","The graph must be directed"],1,"في Symmetric TSP تكون كلفة الانتقال بين مدينتين متماثلة بالاتجاهين.",0],
+["mcq","What is the key difference in an asymmetric TSP?","Travel cost may depend on direction",["Every edge has equal weight","Travel cost may depend on direction","There is no starting city","Cities may be skipped"],1,"في Asymmetric TSP قد تختلف كلفة A→B عن B→A.",1],
+["tf","For an undirected symmetric TSP, a route and its reverse represent the same cycle.","صح",["صح","خطأ"],0,"عند ثبات نقطة البداية، عكس اتجاه الدورة لا ينتج دورة مختلفة في الرسم غير الموجه.",0],
+["mcq","A Hamilton circuit must:","Visit every vertex exactly once and return to the start",["Visit one vertex repeatedly","Visit every vertex exactly once and return to the start","Avoid the starting vertex","Use only directed edges"],1,"هذا هو تعريف Hamilton Circuit المستخدم في مسائل TSP.",0],
+["mcq","Why is the study of NP-complete problems significant?","It helps understand limits of efficient computation and reductions",["It proves every problem is easy","It helps understand limits of efficient computation and reductions","It removes the need for algorithms","It guarantees O(1) solutions"],1,"أهمية هذه المسائل ترتبط بحدود الحل الفعال وبالعلاقات بين المسائل عبر الاختزال.",1]
+]},
+{title:"Brute Force Algorithm",desc:"Lecture · Exhaustive Search & TSP",q:[
+["mcq","What is the main idea of a brute-force approach?","Try all possible candidates and select a valid/best one",["Use only random guesses","Try all possible candidates and select a valid/best one","Always divide in half","Store only one candidate"],1,"Brute Force يفحص الاحتمالات الممكنة دون استغلال بنية خاصة لتقليل البحث.",0],
+["tf","If every possible Hamilton circuit is examined, brute force can identify the shortest one.","صح",["صح","خطأ"],0,"فحص كل الدورات واختيار الأقل يضمن إيجاد الدورة الأقصر.",0],
+["mcq","What is a major disadvantage of brute force?","It can require a very large amount of work",["It never finds a solution","It can require a very large amount of work","It cannot compare values","It uses no input"],1,"عدد الاحتمالات قد ينمو بسرعة كبيرة مع زيادة حجم المسألة.",0],
+["mcq","In the lecture's string-search example, what is the time complexity stated for brute force?","O(mn)",["O(1)","O(log n)","O(mn)","O(n log n)"],2,"في مثال البحث النصي: m طول النص و n طول النمط، والتعقيد المذكور O(mn).",0],
+["tf","The number of Hamilton circuits can grow factorially as the number of vertices increases.","صح",["صح","خطأ"],0,"عدد الترتيبات الممكنة ينمو بعاملية تقريباً، لذلك يصبح الفحص مكلفاً.",0],
+["mcq","For 5 vertices, how many directed/order permutations are shown in the lecture table?","24",["5","12","24","120"],2,"الجدول يذكر 5 vertices → 24.",0],
+["mcq","For 6 vertices, how many circuits are listed in the lecture table?","120",["24","120","720","5,040"],1,"الجدول يذكر 6 vertices → 120.",0],
+["tf","Brute force is guaranteed to find the optimal circuit only when all relevant possibilities are checked correctly.","صح",["صح","خطأ"],0,"الضمان مرتبط بفحص جميع الاحتمالات وعدم إغفال أي حل ممكن.",0],
+["mcq","What does an inefficient algorithm mean in this lecture context?","Its number of steps grows disproportionately with problem size",["It has no output","Its number of steps grows disproportionately with problem size","It uses a flowchart","It always runs in O(1)"],1,"عدم الكفاءة يظهر عندما يتضخم عدد الخطوات بسرعة مقارنة بزيادة حجم المشكلة.",0],
+["mcq","In the Spring Break example from the lecture, what is the minimum tour cost?","279",["271","279","281","284"],1,"بحسب حساب المسارات الستة في مثال المحاضرة، أقل تكلفة هي 279.",0]
+]},
+{title:"Greedy Algorithm",desc:"Lecture · Local vs Global Optimum",q:[
+["mcq","What is the central idea of a Greedy Algorithm?","Choose the locally best option at each step",["Explore every possible solution","Choose the locally best option at each step","Always undo the last decision","Use recursion only"],1,"الخوارزمية الجشعة تختار أفضل قرار محلي في كل خطوة.",0],
+["tf","A sequence of locally optimal choices always guarantees a globally optimal solution.","خطأ",["صح","خطأ"],1,"ليس دائماً؛ قد تؤدي القرارات المحلية إلى نتيجة غير مثلى عالمياً.",0],
+["mcq","What does Locally Optimal mean?","Best choice at the current step",["Best possible complete solution","Best choice at the current step","Random choice","Worst choice"],1,"يعني القرار الأفضل ضمن الخيارات المتاحة في اللحظة الحالية.",0],
+["mcq","What does Globally Optimal mean?","Best overall solution to the complete problem",["Best choice at one step","Best overall solution to the complete problem","First solution found","Largest local edge"],1,"الحل الأمثل عالمياً هو الأفضل للمشكلة كاملة.",0],
+["tf","Only some optimization problems can be solved correctly using a greedy strategy.","صح",["صح","خطأ"],0,"لا تصلح Greedy لكل مسائل التحسين؛ يعتمد ذلك على خصائص المسألة.",0],
+["mcq","In the special graph example, the greedy path cost is:","7",["5","7","13","23"],1,"المسار الجشع في المثال الخاص اختار أوزان 1 و2 و4، والمجموع 7.",0],
+["mcq","In the multi-stage graph example, what is the greedy path cost?","23",["7","13","23","29"],2,"المسار الجشع v0 → v1,2 → v2,1 → v3 تكلفته 1+9+13=23.",0],
+["mcq","What is the optimal path cost in the multi-stage graph example?","7",["7","13","23","31"],0,"المسار الأمثل v0 → v1,1 → v2,2 → v3 تكلفته 3+3+1=7.",0],
+["tf","A greedy algorithm may fail because the best immediate edge may lead to a worse total path.","صح",["صح","خطأ"],0,"الاختيار المحلي لا يأخذ بالضرورة أثره على بقية المسار.",0],
+["mcq","Which statement best describes the limitation of greedy methods?","Local optimality does not always imply global optimality",["They cannot make decisions","Local optimality does not always imply global optimality","They always need exponential time","They only work on arrays"],0,"هذه هي الخلاصة الأساسية لمثال المحاضرة.",0]
+]},
+{title:"Divide and Conquer",desc:"Lecture 10 · Quick Sort & Merge Sort",q:[
+["mcq","What are the three main stages of Divide and Conquer?","Divide, Conquer, Combine",["Read, Write, Print","Divide, Conquer, Combine","Sort, Search, Delete","Input, Output, Stop"],1,"نقسم المشكلة، نحل المشكلات الفرعية، ثم ندمج النتائج.",0],
+["tf","Divide and Conquer breaks a problem into smaller subproblems of the same type.","صح",["صح","خطأ"],0,"هذا هو أساس استراتيجية التقسيم والحل.",0],
+["mcq","In Quick Sort, what is the Pivot?","An element used to partition the array",["The first sorted element always","An element used to partition the array","The array length","A temporary file"],1,"نقارن العناصر مع Pivot لتقسيمها إلى أصغر وأكبر/مساوٍ.",0],
+["tf","Quick Sort can sort in place by moving elements within the array.","صح",["صح","خطأ"],0,"توضح المحاضرة إمكانية إجراء الترتيب داخل المصفوفة نفسها.",0],
+["mcq","What is the average time complexity of Quick Sort?","O(n log n)",["O(1)","O(n)","O(n log n)","O(n²)"],2,"متوسط Quick Sort هو O(n log n).",0],
+["mcq","What is the worst-case time complexity of Quick Sort?","O(n²)",["O(n log n)","O(n²)","O(log n)","O(2^n)"],1,"يحدث عندما يكون التقسيم غير متوازن جداً مثل 1 و n−1.",0],
+["mcq","What is the best-case recurrence relation for Quick Sort?","T(n)=O(n)+2T(n/2)",["T(n)=T(n−1)+O(1)","T(n)=O(n)+2T(n/2)","T(n)=2T(n)+1","T(n)=O(log n)"],1,"في أفضل حالة ينقسم الحجم إلى نصفين تقريباً مع كلفة تقسيم خطية.",0],
+["tf","Merge Sort divides data into smaller parts and merges the sorted parts.","صح",["صح","خطأ"],0,"هذه هي فكرة Merge Sort الأساسية.",0],
+["mcq","What does the Base Case do in recursive Quick Sort?","Stops recursion when the list has at most one element",["Sorts the largest array","Stops recursion when the list has at most one element","Chooses two pivots","Doubles the array"],1,"القائمة ذات صفر أو عنصر واحد مرتبة مسبقاً، لذلك نعيدها كما هي.",0],
+["mcq","In the lecture's Quick Sort pseudocode, elements smaller than Pivot are placed in:","less",["greater","pivotList","less","resultOnly"],2,"قائمة less تجمع العناصر التي تحقق x < pivot.",0]
+]},
+{title:"Dynamic Programming",desc:"Lecture 11 · Fibonacci & Overlapping Subproblems",q:[
+["mcq","What is Dynamic Programming?","Solve subproblems once, store results, and reuse them",["Repeat every calculation","Solve subproblems once, store results, and reuse them","Sort only arrays","Avoid storing results"],1,"الفكرة الأساسية هي تخزين نتائج المشكلات الفرعية لتجنب إعادة الحساب.",0],
+["mcq","Which two properties are key for Dynamic Programming?","Optimal Substructure and Overlapping Subproblems",["Iteration and Compilation","Optimal Substructure and Overlapping Subproblems","Input and Output","Pivot and Partition"],1,"هاتان الخاصيتان تفسران متى تكون البرمجة الديناميكية مناسبة.",0],
+["tf","Overlapping Subproblems means the same smaller problems appear repeatedly.","صح",["صح","خطأ"],0,"المشكلات الفرعية المتداخلة تتكرر أثناء بناء الحل.",0],
+["tf","Optimal Substructure means an optimal solution can be built from optimal solutions to subproblems.","صح",["صح","خطأ"],0,"هذا هو معنى البنية المثلى.",0],
+["mcq","What are the base values of Fibonacci in this lecture?","F(1)=1 and F(2)=1",["F(1)=0 and F(2)=1","F(1)=1 and F(2)=1","F(1)=2 and F(2)=3","F(1)=1 and F(2)=2"],1,"المحاضرة تعتمد المتتالية 1, 1, 2, 3, 5, ...",0],
+["mcq","What is the Fibonacci recurrence for n ≥ 3?","F(n)=F(n−1)+F(n−2)",["F(n)=F(n−1)−F(n−2)","F(n)=F(n−1)+F(n−2)","F(n)=2F(n−1)","F(n)=n²"],1,"كل حد يساوي مجموع الحدين السابقين.",0],
+["mcq","What is F(6) using the lecture's Fibonacci sequence 1,1,2,3,5,...?","8",["5","6","8","13"],2,"F(3)=2, F(4)=3, F(5)=5, F(6)=8.",0],
+["tf","Recursive Fibonacci may calculate the same subproblem multiple times.","صح",["صح","خطأ"],0,"مثلاً F(3) يظهر في أكثر من فرع من شجرة الاستدعاء.",0],
+["mcq","How does Dynamic Programming improve recursive Fibonacci?","By storing previously computed values",["By choosing a random pivot","By storing previously computed values","By removing base cases","By using more recursive calls"],1,"نخزن النتائج ثم نعيد استخدامها بدلاً من إعادة الحساب.",0],
+["tf","Quick Sort and Merge Sort are generally not Dynamic Programming examples because their subproblems do not overlap in the required way.","صح",["صح","خطأ"],0,"وفق توضيح المحاضرة، المشكلات الفرعية فيهما لا تتداخل بالطريقة المطلوبة.",0]
+]}
+];
+const BANK_REPEAT = {
+"algorithm finite":3,"nested loops":3,"3-color":3,"flowchart":3,"fastest complexity":3,"big o polynomial":3,"definiteness":3,
+"2-color":3,"space reuse":3,"if else worst":3,"algorithm pseudocode":0,"np efficient":3,"priori posterior":3,"symmetric tsp count":3,"4-color hard":3,"effectiveness":3,"quadratic doubles":3,
+"space components":1,"linear logarithmic":1,"symmetric asymmetric":1,"best worst compare":2,"np significance":1
+};
+function bankRepeat(key){return BANK_REPEAT[key]??0}
+const allTopics=bank.map((t,i)=>({...t,id:i}));
+let current=0, order=[], index=0, shuffled=false, answers=JSON.parse(localStorage.getItem("arenaAnswers")||"{}"), mode="all", submitted=false;
+const el=id=>document.getElementById(id);
+function qKey(ti,qi){return ti+"_"+qi}
+function filteredQuestions(){const qs=bank[current].q.map((q,i)=>({q,i}));return mode==="all"?qs:qs.filter(x=>x.q[0]===mode)}
+function buildOrder(){order=filteredQuestions().map(x=>x.i);if(shuffled)order.sort(()=>Math.random()-.5);index=0;submitted=false;render()}
+function save(){localStorage.setItem("arenaAnswers",JSON.stringify(answers));updateStats()}
+function updateStats(){
+ let done=0,correct=0,completed=0;
+ bank.forEach((t,ti)=>{let topicDone=0;t.q.forEach((q,qi)=>{const a=answers[qKey(ti,qi)];if(a){done++;topicDone++;if(a.value===q[4])correct++}});if(topicDone===t.q.length)completed++});
+ el("statDone").textContent=done;el("statCorrect").textContent=correct;el("statTopics").textContent=completed+"/"+bank.length;el("statPercent").textContent=done?Math.round(correct/done*100)+"%":"0%";
+}
+function renderTopics(){
+ el("topicList").innerHTML=bank.map((t,i)=>{let n=t.q.filter((q,j)=>answers[qKey(i,j)]).length;return `<button class="topic ${i===current?'active':''}" data-i="${i}"><span><strong>${i+1}. ${t.title}</strong><small>${t.desc}</small></span><span class="count">${n}/10</span></button>`}).join("");
+ document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{current=+b.dataset.i;renderTopics();buildOrder()});
+}
+function render(){
+ const qs=filteredQuestions();renderTopics();const qidx=order[index];
+ el("progressBar").style.width=(qs.length?((index+1)/qs.length*100):0)+"%";
+ if(qidx===undefined){el("quiz").innerHTML='<div class="empty">لا توجد أسئلة بهذا النوع في الموضوع.</div>';return}
+ const q=bank[current].q[qidx],saved=answers[qKey(current,qidx)],type=q[0]==="tf"?"صح وخطأ":"اختيار من متعدد";
+ const repeat=q[6]||0;
+ let opts=q[3].map((o,i)=>`<button class="option ${saved&&saved.value===i?'selected':''} ${saved&&i===q[4]?'correct':''} ${saved&&saved.value===i&&saved.value!==q[4]?'wrong':''}" data-opt="${i}"><span class="key">${q[0]==="tf"?(i===0?"✓":"✕"):String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join("");
+ let feedback=saved?`<div class="feedback show ${saved.value===q[4]?'good':'bad'}"><strong>${saved.value===q[4]?'إجابة صحيحة! 🎉':'مو صحيح، حاول تتذكرها بالمرة الجاية.'}</strong><div class="explain">${q[5]}</div></div>`:"";
+ el("quiz").innerHTML=`<div class="qmeta"><span class="badge">${type}</span><span>السؤال ${index+1} من ${qs.length} · ${bank[current].title}</span><span class="repeat">${repeat>0?'📄 ظهر في قاعة B: '+repeat+' مرات':'🧩 سؤال تدريبي · غير موجود في قاعة B'}</span></div><div class="question">${q[1]}</div><div class="options">${opts}</div>${feedback}<div class="qfooter"><button class="btn" id="prevBtn" ${index===0?'disabled':''}>→ السابق</button><span class="sub">${saved?'إجابتك محفوظة تلقائياً':'اختر إجابتك ليظهر التصحيح'}</span><button class="btn primary" id="nextBtn">${index===qs.length-1?'إنهاء / النتيجة':'التالي ←'}</button></div>`;
+ document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{answers[qKey(current,qidx)]={value:+b.dataset.opt};save();render()});
+ el("prevBtn").onclick=()=>{if(index>0){index--;render()}};
+ el("nextBtn").onclick=()=>{if(index<qs.length-1){index++;render()}else showResult()};
+}
+function showResult(){
+ const qs=filteredQuestions();let correct=0,done=0;qs.forEach(({q,i})=>{let a=answers[qKey(current,i)];if(a){done++;if(a.value===q[4])correct++}});
+ const pct=done?Math.round(correct/done*100):0;
+ el("quiz").innerHTML=`<div class="result show"><div class="badge">اكتمل الاختبار</div><h2>${bank[current].title}</h2><div class="score">${correct}/${qs.length}</div><p>أجبت عن ${done} سؤال · الدقة ضمن الأسئلة المجابة ${pct}%</p><p class="sub">${pct>=80?'ممتاز! استمر على هذا المستوى 👏':pct>=60?'جيد، راجع الأسئلة التي أخطأت بها.':'لا تستعجل، أعد المحاولة وراجع الشرح.'}</p><button class="btn primary" id="retry">إعادة الاختبار</button> <button class="btn" id="backQ">مراجعة الأسئلة</button></div>`;
+ el("retry").onclick=()=>buildOrder();el("backQ").onclick=()=>{index=0;render()};
+}
+el("startBtn").onclick=()=>buildOrder();
+el("shuffleBtn").onclick=()=>{shuffled=!shuffled;el("shuffleBtn").textContent=shuffled?"🔀 العشوائي مفعّل":"🔀 ترتيب عشوائي";buildOrder()};
+el("resetBtn").onclick=()=>{if(confirm("تمسح إجابات هذا الموضوع فقط؟")){bank[current].q.forEach((q,i)=>delete answers[qKey(current,i)]);save();buildOrder()}};
+el("modeSelect").onchange=e=>{mode=e.target.value;buildOrder()};
+renderTopics();updateStats();buildOrder();
+</script>
+</body></html>
